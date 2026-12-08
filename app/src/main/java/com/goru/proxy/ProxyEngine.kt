@@ -118,7 +118,7 @@ object ProxyConnectionTester {
                 raw.soTimeout = timeoutMs
                 val socket = if (profile.protocol == ProxyProtocol.HTTPS) {
                     (SSLSocketFactory.getDefault() as SSLSocketFactory)
-                        .createSocket(raw, profile.host, profile.port, true).also {
+                        .createSocket(raw, profile.host, profile.port, true) as SSLSocket).also {
                             it.soTimeout = timeoutMs
                             it.startHandshake()
                         }
