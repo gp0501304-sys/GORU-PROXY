@@ -116,12 +116,13 @@ object ProxyConnectionTester {
             Socket().use { raw ->
                 raw.connect(InetSocketAddress(profile.host, profile.port), timeoutMs)
                 raw.soTimeout = timeoutMs
-                val socket = if (profile.protocol == ProxyProtocol.HTTPS) {
-                    (SSLSocketFactory.getDefault() as SSLSocketFactory)
-                        .createSocket(raw, profile.host, profile.port, true) as SSLSocket).also {
-                            it.soTimeout = timeoutMs
-                            it.startHandshake()
-                        }
+                val socket: Socket = if (profile.protocol == ProxyProtocol.HTTPS) {
+                    val tlsSocket = (SSLSocketFactory.getDefault() as SSLSocketFactory)
+                        .createSocket(raw, profile.host, profile.port, true) as SSLSocket
+                    tlsSocket.also {
+                        it.soTimeout = timeoutMs
+                        it.startHandshake()
+                    }
                 } else raw
                 socket.use { connected ->
                     when (profile.protocol) {
