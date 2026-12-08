@@ -1,6 +1,6 @@
 package com.goru.proxy
 
-import android.os.Bundle
+import android.os.Bundle\nimport android.os.Handler\nimport android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -105,7 +105,7 @@ private fun GoruProxyScreen() {
                             resultText = "Testing ${profile.name}…"
                             networkExecutor.execute {
                                 val result = ProxyConnectionTester.test(profile)
-                                (context as? android.app.Activity)?.runOnUiThread {
+                                Handler(Looper.getMainLooper()).post {
                                     testingId = null
                                     resultText = "${profile.name}: ${if (result.success) "CONNECTED" else "FAILED"} • ${result.message} • ${result.elapsedMs} ms"
                                 }
