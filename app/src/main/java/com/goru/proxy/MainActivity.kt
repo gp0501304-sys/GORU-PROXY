@@ -1,6 +1,8 @@
 package com.goru.proxy
 
-import android.os.Bundle\nimport android.os.Handler\nimport android.os.Looper
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
